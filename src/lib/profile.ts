@@ -4,9 +4,9 @@ export const profile = {
   name: "Isaac Asamoah",
   title: "Founder & CEO, IJW Labs",
   email: "ijwlabs2026@gmail.com",
-  url: "https://asamoahisaac.netlify.app",
+  url: "https://isaacasamoah.com",
   companyUrl: "https://ijwlabs.com",
-  description: "Isaac Asamoah, Founder & CEO of IJW Labs in Accra, Ghana. Explore websites, business software and hospitality systems built for real client operations.",
+  description: "Isaac Asamoah is a software engineer in Accra, Ghana, and founder and CEO of IJW Labs. See his work in business software, full-stack web development, and hospitality systems.",
   socials: {
     github: "https://github.com/Impulse69",
     linkedin: "https://www.linkedin.com/in/isaac-asamoah-aba780440/",
@@ -93,7 +93,7 @@ export const structuredData = {
       inLanguage: "en-GH",
       mainEntity: { "@id": person["@id"] },
       isPartOf: { "@id": siteUrl('/#website') },
-      dateModified: "2026-10-27",
+      dateModified: "2026-12-18",
     },
   ],
 };
