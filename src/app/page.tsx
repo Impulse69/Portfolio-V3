@@ -59,9 +59,9 @@ export default function Home() {
               <span className="intro-divider">/</span> ACCRA, GHANA
             </div>
             <h1 id="hero-title">
-              Building what
+              Isaac
               <br />
-              comes <em>next.</em>
+              <em>Asamoah</em>
               <Asterisk
                 className="hero-asterisk"
                 aria-hidden="true"
@@ -82,9 +82,8 @@ export default function Home() {
                 .
               </p>
               <p>
-                I turn business challenges into thoughtful websites and
-                software. From the first conversation to the final detail, I
-                build with purpose.
+                I’m a software engineer in Accra, Ghana. I build websites,
+                business software, and hospitality systems through IJW Labs.
               </p>
             </div>
             <div className="hero-actions">
@@ -277,8 +276,8 @@ export default function Home() {
               Then I build <em>the how.</em>
             </h2>
             <p className="about-lead">
-              I’m Isaac. A founder, a hands-on engineer, and someone who
-              believes good technology should make life less complicated.
+              I’m Isaac Asamoah, founder and CEO of IJW Labs and a hands-on
+              software engineer based in Accra, Ghana.
             </p>
             <p>
               My work spans business websites, full-stack applications, and
