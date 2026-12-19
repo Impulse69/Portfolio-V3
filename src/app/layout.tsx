@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import { profile, profileTitle } from "@/lib/profile";
 import "./globals.css";
+import { AnalyticsPreferences } from "./analytics-preferences";
 
 const bodyFont = DM_Sans({
   variable: "--font-body",
@@ -83,6 +84,7 @@ export default function RootLayout({
         className={`${bodyFont.variable} ${displayFont.variable} antialiased`}
       >
         {children}
+        <AnalyticsPreferences />
       </body>
     </html>
   );
