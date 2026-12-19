@@ -1,5 +1,16 @@
 # Founder portfolio rebuild
 
+## Search Console fix and name-search consolidation — December 19, 2026
+- [x] Read Search Console email (19 Dec): ProfilePage "Invalid datetime value for dateModified" on isaacasamoah.com.
+- [x] Use a full ISO 8601 date-time with time zone (`profileUpdatedAt`) for ProfilePage `dateModified` and the homepage sitemap `lastmod`.
+- [x] Add `netlify.toml` so asamoahisaac.netlify.app (ranking but returning 404) 301-redirects every path to isaacasamoah.com; it publishes only the Search Console verification file so that stays reachable.
+- [x] Build a clean release (HEAD plus these fixes, without uncommitted design work): lint, TypeScript and build passed; JSON-LD parses; zip `isaacasamoah-pages-seo-20261219.zip` matches the previous upload's 196 files.
+- [x] IJW Labs founder page: link and `sameAs` now point to isaacasamoah.com (main checkout, uncommitted; release must exclude unrelated work in the same files).
+- [ ] With approval: commit/push, deploy Netlify redirect, upload zip to Cloudflare Pages, release IJW Labs link fix, update GitHub profile website and repo homepage.
+- [ ] User: Search Console request indexing + sitemap, Change of Address from the Netlify property, LinkedIn website link, Cloudflare www record and redirect.
+
+Findings: the old Netlify address was the only portfolio URL in the top five for "isaac asamoah" and had started returning 404, so its signals were being lost rather than passed on. The IJW Labs founder page (ranked fourth and cited by the AI Overview) still linked to that dead address. www.isaacasamoah.com has no DNS record. Rankings for a shared name cannot be guaranteed; these changes consolidate every existing signal onto one domain.
+
 ## Complete selected-work grid — October 27, 2026
 - [x] Verify Casa Moderna, Nonna Lodge public website and D Alimachi; capture authentic previews.
 - [x] Add the three websites as projects 04–06 with accurate descriptions, links and case studies.

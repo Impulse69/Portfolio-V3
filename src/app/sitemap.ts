@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { profile } from "@/lib/profile";
+import { profile, profileUpdatedAt } from "@/lib/profile";
 import { flagshipProjects } from "@/lib/projects";
 
 export const dynamic = 'force-static';
@@ -7,7 +7,7 @@ export const dynamic = 'force-static';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [{
     url: profile.url,
-    lastModified: "2026-12-18",
+    lastModified: profileUpdatedAt,
     changeFrequency: "monthly",
     priority: 1,
   }, ...flagshipProjects.map((project) => ({

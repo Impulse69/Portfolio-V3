@@ -48,6 +48,6 @@ Image generation used the built-in tool. Prompts requested landscape, straight-o
 
 ## Release boundary
 
-Isaac approved production publication on October 1, 2026. The production site is https://asamoahisaac.netlify.app, connected through Netlify to the `Portfolio-V3` branch. Run lint and the production build before pushing. Verify the published deploy matches the pushed commit and check the live homepage, case studies, sitemap, robots and social image.
+Isaac approved production publication on October 1, 2026. The production site is https://isaacasamoah.com on Cloudflare Pages: `npm run build` writes a static export to `out/`, which is uploaded as a zip of that folder's contents. The former address, https://asamoahisaac.netlify.app, is now redirect-only: `netlify.toml` publishes only the Search Console verification file and permanently redirects every other path to the same path on isaacasamoah.com. Run lint and the production build before releasing. Check the live homepage, case studies, sitemap, robots and social image afterwards.
 
 Search metadata and linked Person, Organization, WebSite and ProfilePage structured data describe Isaac Asamoah as Founder & CEO of IJW Labs. Three server-rendered case studies provide crawlable project evidence; visible questions and answers clarify identity, services and contact. Search results and AI Overviews depend on subsequent recrawling; their wording or timing cannot be guaranteed.

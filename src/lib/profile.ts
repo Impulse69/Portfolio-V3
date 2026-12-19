@@ -13,6 +13,10 @@ export const profile = {
   },
 } as const;
 
+// Full ISO 8601 date-time with a time zone. Google's ProfilePage report rejects
+// date-only values such as "2026-12-18" for dateModified. Update on content changes.
+export const profileUpdatedAt = "2026-12-19T00:00:00+00:00";
+
 export const profileTitle = `${profile.name} | ${profile.title}`;
 export const siteUrl = (path: string = "/") => new URL(path, `${profile.url}/`).toString();
 export const companyUrl = (path: string = "/") => new URL(path, `${profile.companyUrl}/`).toString();
@@ -95,7 +99,7 @@ export const structuredData = {
       inLanguage: "en-GH",
       mainEntity: { "@id": person["@id"] },
       isPartOf: { "@id": siteUrl('/#website') },
-      dateModified: "2026-12-18",
+      dateModified: profileUpdatedAt,
     },
   ],
 };

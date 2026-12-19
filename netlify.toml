@@ -1,0 +1,20 @@
+# Netlify only (Cloudflare Pages ignores this file).
+# The portfolio moved from asamoahisaac.netlify.app to https://isaacasamoah.com.
+# The old Netlify site now only issues permanent redirects, so Google passes the
+# old address's ranking signals to the new domain instead of dropping a 404.
+
+[build]
+  # Publish only the Search Console verification file, so the old property stays
+  # verified for the Change of Address tool. Every other path redirects.
+  publish = "netlify-redirect"
+  command = "mkdir -p netlify-redirect && cp public/google8040322cc6c46b15.html netlify-redirect/"
+
+[build.environment]
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# Not forced: Netlify serves a file that exists (the verification file) and
+# redirects every other path to the same path on the new domain.
+[[redirects]]
+  from = "/*"
+  to = "https://isaacasamoah.com/:splat"
+  status = 301
