@@ -52,9 +52,6 @@ export const metadata: Metadata = {
     description: profile.description,
     images: ["/opengraph-image"],
   },
-  verification: {
-    google: '2N60QpO_mdyVfLPK_gzGQ27roei64b0oBpk9_1M0NQ8',
-  },
   robots: {
     index: true,
     follow: true,

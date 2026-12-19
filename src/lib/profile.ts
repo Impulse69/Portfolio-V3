@@ -21,6 +21,8 @@ export const person = {
   "@type": "Person",
   "@id": siteUrl('/#person'),
   name: profile.name,
+  givenName: "Isaac",
+  familyName: "Asamoah",
   url: profile.url,
   jobTitle: "Founder & CEO",
   description: profile.description,
