@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowLeftRight, ArrowUpRight, Maximize2, X } from 'lucide-react';
-import { awsCertification, awsRestart, credentialFile, programmes } from '@/lib/credentials';
+import { awsCertification, awsRestart, courseCertificates, credentialFile, programmes } from '@/lib/credentials';
 import styles from './Credentials.module.css';
 
 type Credential = {
@@ -17,7 +17,7 @@ type Credential = {
   artwork: string;
   width: number;
   height: number;
-  verification: string;
+  verification?: string;
   pdf?: string;
   badge?: boolean;
 };
@@ -61,6 +61,26 @@ const credentials: Credential[] = [
   })),
 ];
 
+const formatDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const courses: Credential[] = courseCertificates.map((course) => ({
+  ...course,
+  provider: 'Google / Coursera',
+  category: 'Course certificate',
+  description: 'Individual course completion from the Google AI programme.',
+  dateLabel: 'Completed ' + formatDate.format(new Date(course.date)),
+  detail: 'Google AI',
+  artwork: '/images/credentials/' + course.slug + '.jpg',
+  width: 1200,
+  height: ['ai-fundamentals', 'ai-for-brainstorming-and-planning'].includes(course.slug) ? 928 : 629,
+  pdf: credentialFile(course.slug),
+}));
+
 export default function CredentialsGallery() {
   const [selected, setSelected] = useState<Credential | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -71,13 +91,14 @@ export default function CredentialsGallery() {
     if (selected && frame && !frame.open) frame.showModal();
   }, [selected]);
 
-  return (
-    <>
-      <p className={styles.swipeHint} id="credentials-swipe-hint">
-        <ArrowLeftRight size={15} aria-hidden="true" /> Swipe to browse <span>01–04</span>
+  function renderRow(items: Credential[], label: string, hintId: string, className: string) {
+    return (
+      <>
+      <p className={styles.swipeHint} id={hintId}>
+        <ArrowLeftRight size={15} aria-hidden="true" /> Swipe to browse <span>{items.length} cards</span>
       </p>
-      <ul className={styles.gallery} aria-label="Featured credentials" aria-describedby="credentials-swipe-hint">
-        {credentials.map((item, index) => (
+      <ul className={className} aria-label={label} aria-describedby={hintId}>
+        {items.map((item, index) => (
           <li key={item.title}>
             <button
               type="button"
@@ -102,6 +123,20 @@ export default function CredentialsGallery() {
           </li>
         ))}
       </ul>
+      </>
+    );
+  }
+
+  return (
+    <>
+      {renderRow(credentials, 'Featured credentials', 'credentials-swipe-hint', styles.gallery)}
+      <div className={styles.courseSection}>
+        <div className={styles.courseHeading}>
+          <h3>Course certificates</h3>
+          <p>Individual course completions from the Google AI programme.</p>
+        </div>
+        {renderRow(courses, 'Course certificates', 'courses-swipe-hint', styles.gallery + ' ' + styles.courseGallery)}
+      </div>
 
       <dialog
         ref={dialog}
@@ -131,7 +166,7 @@ export default function CredentialsGallery() {
               <p>{selected.description}</p>
               <div className={styles.dialogMeta}><time dateTime={selected.date}>{selected.dateLabel}</time><span>{selected.detail}</span></div>
               <div className={styles.dialogActions}>
-                <a href={selected.verification} target="_blank" rel="noopener noreferrer">Verify on {selected.badge ? 'Credly' : 'Coursera'} <ArrowUpRight size={16} aria-hidden="true" /></a>
+                {selected.verification && <a href={selected.verification} target="_blank" rel="noopener noreferrer">Verify on {selected.badge ? 'Credly' : 'Coursera'} <ArrowUpRight size={16} aria-hidden="true" /></a>}
                 {selected.pdf && <a href={selected.pdf} target="_blank" rel="noopener noreferrer">Open certificate PDF <ArrowUpRight size={16} aria-hidden="true" /></a>}
               </div>
             </div>
