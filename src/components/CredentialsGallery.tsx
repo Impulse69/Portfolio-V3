@@ -91,12 +91,12 @@ export default function CredentialsGallery() {
     if (selected && frame && !frame.open) frame.showModal();
   }, [selected]);
 
-  function renderRow(items: Credential[], label: string, hintId: string, className: string) {
+  function renderRow(items: Credential[], label: string, hintId: string | undefined, className: string) {
     return (
       <>
-      <p className={styles.swipeHint} id={hintId}>
+      {hintId && <p className={styles.swipeHint} id={hintId}>
         <ArrowLeftRight size={15} aria-hidden="true" /> Swipe to browse <span>{items.length} cards</span>
-      </p>
+      </p>}
       <ul className={className} aria-label={label} aria-describedby={hintId}>
         {items.map((item, index) => (
           <li key={item.title}>
@@ -135,7 +135,7 @@ export default function CredentialsGallery() {
           <h3>Course certificates</h3>
           <p>Individual course completions from the Google AI programme.</p>
         </div>
-        {renderRow(courses, 'Course certificates', 'courses-swipe-hint', styles.gallery + ' ' + styles.courseGallery)}
+        {renderRow(courses, 'Course certificates', undefined, styles.gallery + ' ' + styles.courseGallery)}
       </div>
 
       <dialog
